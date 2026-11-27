@@ -3,6 +3,10 @@
 [![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square)](https://www.paypal.me/techtoday)
 
 <p>
+<b>Version 3.5.1</b> November 2026<br/>
+- DOCS: README and documentation links now point to www.maxsupervibe.com.<br/>
+</p>
+<p>
 <b>Version 3.5.0</b> October 2026<br/>
 
 - FIX: **HomePod playback is audible again**. The HomePod player now streams over AirPlay 2 with NTP timing. The previous RAOP transport reported completed playback but stayed silent on current HomePods. Existing flows switch automatically (#105, thanks @inakietxeba).<br/>
