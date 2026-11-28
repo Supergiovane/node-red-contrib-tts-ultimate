@@ -7,6 +7,7 @@ module.exports = function (RED) {
   var path = require('path');
   const sonos = require('./lib/sonos-player'); // 10/2026 native client, replaces the "sonos" package
   const sonosSnapshot = require('./lib/sonos-snapshot'); // 10/2026 snapshot/restore of the music playing before the TTS
+  const { createTtsCerebrumIntegration } = require('./lib/tts-cerebrum'); // Optional publication to Cerebrum Ultimate
   const { createAirPlayPlayer } = require('./lib/airplay-player');
   const crypto = require("crypto");
   const PLAYER_STOP_TIMEOUT_MS = 10000;
@@ -115,8 +116,12 @@ module.exports = function (RED) {
         var dDate = new Date();
         node.status({ fill: fill, shape: shape, text: text + " (" + dDate.getDate() + ", " + dDate.toLocaleTimeString() + ")" });
       } catch (error) { }
-
+      try { if (node.cerebrumIntegration) node.cerebrumIntegration.refresh(); } catch (error) { /* Cerebrum must never break TTS */ }
     }
+
+    // Publication to Cerebrum Ultimate (optional): state read-only, announcements only through Cerebrum's Device control.
+    node.cerebrumIntegration = null;
+    try { node.cerebrumIntegration = createTtsCerebrumIntegration({ node: node }); } catch (error) { node.cerebrumIntegration = null; }
 
     //#region ASYNC DECLARATIONS
     // 10/2026 Snapshot of what the player is doing (source, queue position, state), restored after the TTS
@@ -1268,6 +1273,8 @@ module.exports = function (RED) {
     }
 
     node.on('close', function (done) {
+      try { if (node.cerebrumIntegration) node.cerebrumIntegration.dispose(); } catch (error) { /* ignore */ }
+      node.cerebrumIntegration = null;
       clearTimeout(node.oTimerSonosConnectionCheck);
       clearTimeout(node.oTimerCacheFlowMSG);
       if (node.timerbTimeOutPlay !== null) clearTimeout(node.timerbTimeOutPlay);

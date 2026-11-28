@@ -618,6 +618,15 @@ return msg;
 <br/>
 <br/>
 
+## Cerebrum Ultimate
+
+When **Cerebrum Ultimate** is installed in the same Node-RED, every TTS-Ultimate node is published to it automatically: its player, whether it is speaking, idle or offline, the length of its queue and the last text announced through Cerebrum. Cerebrum can use them in chat, in its history and in JavaScript routines, and MCP clients such as Claude can read them through the Cerebrum MCP server.
+
+If you also enable **Device control** in Cerebrum's MCP server, MCP clients can make a TTS-Ultimate node announce a text ("Tell everyone dinner is ready"). The text goes through the node's input like any flow message, with the node's voice, hailing and queue; it must be plain text of at most 500 characters, URLs and file names are refused, and the client asks you to approve every announcement. Without Device control nothing can be announced from Cerebrum through this link, and without Cerebrum nothing changes. See the [Cerebrum Ultimate MCP server guide](https://www.maxsupervibe.com/docs/cerebrum-ultimate/).
+
+<br/>
+<br/>
+
 ## OwnFile Node Configuration
 
 <img src='https://github.com/Supergiovane/node-red-contrib-tts-ultimate/raw/master/img/of.png' width="80%">
