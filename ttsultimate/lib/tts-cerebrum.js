@@ -55,7 +55,7 @@ function createTtsCerebrumIntegration({ node, packageName = 'node-red-contrib-tt
           schema: {
             type: 'object',
             additionalProperties: false,
-            properties: { text: { type: 'string', minLength: 1, maxLength: MAX_TEXT_CHARS } },
+            properties: { text: { type: 'string', minLength: 1, maxLength: MAX_TEXT_CHARS, description: 'Sentence to speak, in the language of the TTS node voice. Plain text, no URLs or file names.' } },
             required: ['text']
           }
         }
