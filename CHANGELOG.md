@@ -3,6 +3,10 @@
 [![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square)](https://www.paypal.me/techtoday)
 
 <p>
+<b>Version 3.5.3</b> November 2026<br/>
+- Cerebrum Ultimate: the text argument of the announcement operation is now described for MCP clients such as Claude.<br/>
+</p>
+<p>
 <b>Version 3.5.2</b> November 2026<br/>
 - NEW: Cerebrum Ultimate integration. When Cerebrum Ultimate is installed in the same Node-RED, every TTS-Ultimate node publishes its player, its state (speaking, idle, offline), its queue and the last text announced through Cerebrum. If you enable <i>Device control</i> in Cerebrum's MCP server, MCP clients such as Claude can make a node announce a short plain text, after you approve it; URLs and file names are refused. See the <a href="https://www.maxsupervibe.com/docs/cerebrum-ultimate/">Cerebrum Ultimate documentation</a>.<br/>
 </p>
